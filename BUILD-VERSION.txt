@@ -1,0 +1,4 @@
+AI Learning Lab v2.4.9
+Transformer Model now opens full-screen to avoid iframe clipping; original Transformer teaching UI remains unchanged.
+Linux server deployment kit added under deploy/ (systemd + nginx + one-command install); serve.py gained gzip, keep-alive and host/port binding options.
+Semantic space lab added: draggable 3D Embedding space plus an animated HNSW vector-store demo, restyled to the portal's design system (#page-semantic, sidebar 07).

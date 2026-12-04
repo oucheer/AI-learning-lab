@@ -1,0 +1,363 @@
+<!doctype html>
+
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101a2d" name="theme-color"/>
+<title>AI Learning Lab · 交互式教学实验室</title>
+<link href="styles.css" rel="stylesheet"/>
+<meta content="AI Learning Lab：以动态演示和交互实验为核心，配套独立 AI 概念知识库。全部使用本地教学模拟。" name="description"/></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+<div><div class="brand-name">AI<span>LAB</span></div><div class="brand-sub">INTERACTIVE LEARNING</div></div>
+</div>
+<div class="sidebar-label">学习空间</div>
+<nav aria-label="主导航" class="main-nav">
+<button class="nav-item active" data-page="home"><i class="nav-icon">⌂</i><span>教学实验室</span><kbd>01</kbd></button>
+<div class="nav-group-title">核心实验室</div>
+<button class="nav-item" data-page="tokens"><i class="nav-icon">▦</i><span>Prompt 与 Token</span><kbd>01</kbd></button>
+<button class="nav-item" data-page="transformer"><i class="nav-icon">⌘</i><span>Transformer 内部</span><kbd>02</kbd></button>
+<button class="nav-item" data-page="rag"><i class="nav-icon">▤</i><span>RAG 数据流水线</span><kbd>03</kbd></button>
+<button class="nav-item" data-page="agent"><i class="nav-icon">⟳</i><span>Agent 演进路径</span><kbd>04</kbd></button>
+<div class="nav-group-title">扩展演示</div>
+<button class="nav-item" data-page="inference"><i class="nav-icon">◈</i><span>推理工程</span><kbd>05</kbd></button>
+<button class="nav-item" data-page="evolution"><i class="nav-icon">✳</i><span>AI 进化图谱</span><kbd>06</kbd></button>
+<button class="nav-item" data-page="semantic"><i class="nav-icon">⠿</i><span>语义空间与向量库</span><kbd>07</kbd></button>
+<button class="nav-item" data-page="model"><i class="nav-icon">◎</i><span>Transformer Model</span><kbd>MODEL</kbd></button>
+<button class="nav-item" data-page="glossary"><i class="nav-icon">⌕</i><span>概念知识库</span><kbd>KB</kbd></button>
+</nav>
+<div class="sidebar-bottom">
+<div class="local-card"><div class="local-pulse"></div><div><b>本地演示模式</b><small>无需 API · 无需联网</small></div></div>
+<div class="sidebar-foot">AI LAB <span>·</span> DEMO-FIRST</div>
+</div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+<div class="crumb"><button aria-label="打开导航" class="mobile-menu" id="mobileMenu">☰</button><span>AI 学习实验室</span><span class="crumb-slash">/</span><b id="crumbCurrent">教学实验室</b></div>
+<div class="top-actions">
+<div class="mode-chip"><span></span> 离线交互演示</div>
+<button class="top-help" id="helpBtn" title="如何使用">?</button>
+<div class="avatar">AI</div>
+</div>
+</header>
+<div class="page-wrap">
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="hero">
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-line"></span> UNDER THE HOOD OF AI</div>
+<h1>别只看 AI 的回答，<br/><em>看见它如何思考。</em></h1>
+<p>从一个 Prompt 出发，亲手拆开 Token、Transformer、RAG 与 Agent。用动态实验理解每一步发生了什么。</p>
+<div class="hero-actions"><button class="btn btn-primary" data-go="tokens">开始第一个实验 <span>↗</span></button><button class="btn btn-ghost" data-go="evolution">探索 AI 演进图谱</button></div>
+<div class="hero-meta"><span>6 个交互实验</span><span>约 60–90 分钟</span><span>适合零基础入门</span></div>
+</div>
+<div aria-label="AI 神经网络动态示意" class="hero-visual">
+<div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+<div class="core-glow"></div><div class="core-cube"><div class="cube-face face-front">AI</div><div class="cube-face face-back"></div><div class="cube-face face-right"></div><div class="cube-face face-left"></div><div class="cube-face face-top"></div><div class="cube-face face-bottom"></div></div>
+<div class="float-tag tag-token"><b>01</b><span>Tokenize</span></div><div class="float-tag tag-attn"><b>02</b><span>Attention</span></div><div class="float-tag tag-rag"><b>03</b><span>Retrieve</span></div><div class="float-tag tag-agent"><b>04</b><span>Act</span></div>
+<canvas id="heroCanvas"></canvas>
+</div>
+</div>
+<div class="section-heading"><div><div class="eyebrow muted">INTERACTIVE LABS</div><h2>选择实验，观察 AI 系统如何运行</h2><p>点击实验卡片，进入可交互的动态演示。</p></div><span class="section-count">01 — 06</span></div>
+<div class="module-grid">
+<article class="module-card module-large" data-open="tokens"><div class="module-top"><span class="module-number">01</span><span class="module-tag tag-blue">输入理解</span></div><div class="module-art token-art"><div class="mini-token-row"><i>帮我</i><i>总结</i><i>文档</i><i>。</i></div><div class="mini-token-row second"><i>Token</i><i>Vector</i><i>Meaning</i></div><div class="art-arrow">↓</div><div class="vector-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div><h3>Prompt 与 Token</h3><p>输入文字如何逐步变成 Token 和向量？</p><div class="card-link">进入实验 <span>↗</span></div></article>
+<article class="module-card" data-open="transformer"><div class="module-top"><span class="module-number">02</span><span class="module-tag tag-violet">模型核心</span></div><div class="module-art transformer-art"><div class="attn-nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg viewbox="0 0 220 92"><path d="M20 48 Q65 5 105 46 T198 43"></path><path d="M20 48 Q65 82 105 46 T198 43"></path><path d="M20 48 L198 43"></path></svg></div><h3>Transformer 内部</h3><p>观察 Attention、层间计算与下一个 Token 生成。</p><div class="card-link">进入实验 <span>↗</span></div></article>
+<article class="module-card" data-open="rag"><div class="module-top"><span class="module-number">03</span><span class="module-tag tag-green">知识增强</span></div><div class="module-art rag-art"><div class="doc-stack"><i></i><i></i><i></i></div><div class="rag-arrow">→</div><div class="vector-db"><b>V</b><small>DB</small></div><div class="rag-dots"><i></i><i></i><i></i></div></div><h3>RAG 数据流水线</h3><p>运行文档清洗、切块、向量化和检索演示。</p><div class="card-link">进入实验 <span>↗</span></div></article>
+<article class="module-card" data-open="agent"><div class="module-top"><span class="module-number">04</span><span class="module-tag tag-orange">自主执行</span></div><div class="module-art agent-art"><div class="agent-loop"><span>LLM</span><i>↻</i><b>TOOL</b></div><div class="loop-caption">THINK · ACT · OBSERVE</div></div><h3>Agent 演进路径</h3><p>切换五种工程阶段，逐步查看同一任务的执行变化。</p><div class="card-link">进入实验 <span>↗</span></div></article>
+<article class="module-card" data-open="inference"><div class="module-top"><span class="module-number">05</span><span class="module-tag tag-violet">推理系统</span></div><div class="module-art inference-art"><div class="inference-chip">PREFILL</div><span>→</span><div class="inference-chip decode-chip">DECODE</div><div class="inference-cache"><i></i><i></i><i></i><i></i></div></div><h3>LLM 推理工程</h3><p>调整上下文、并发和精度，观察资源估算变化。</p><div class="card-link">进入实验 <span>↗</span></div></article><article class="module-card" data-open="evolution"><div class="module-top"><span class="module-number">06</span><span class="module-tag tag-pink">全景认知</span></div><div class="module-art evolution-art"><div class="evo-line"><i></i><i></i><i></i><i></i><i></i></div><div class="evo-labels"><span>LLM</span><span>RAG</span><span>Agent</span></div></div><h3>AI 进化图谱</h3><p>操作时间线与技术关系图，查看不同节点的关联。</p><div class="card-link">查看图谱 <span>↗</span></div></article>
+
+</div>
+<div class="model-extension-callout">
+  <div class="model-extension-icon">◎</div>
+  <div class="model-extension-copy">
+    <span class="step-kicker">OPEN-SOURCE MODEL INTERFACE · ADDITIONAL LAB</span>
+    <h3>Transformer Explainer · Model 交互界面</h3>
+    <p>在保留本网站原有 Transformer 教学实验的基础上，额外接入 GitHub 原版 Model 可视化界面。两个实验各自独立，互不替代。</p>
+  </div>
+  <button class="btn btn-secondary" data-go="model">打开 Model 界面 <span>↗</span></button>
+</div>
+<div class="bottom-learning-row"><div class="learning-note"><div class="note-icon">✦</div><div><b>实验操作</b><p>进入实验后，可以调整参数、逐步执行，并点击技术名词查看独立知识库。</p></div></div><div class="progress-panel"><div class="progress-info"><span>学习进度</span><b id="progressText">0 / 6 个实验</b></div><div class="progress-track"><i id="progressBar"></i></div><small>完成实验后自动记录本次浏览进度</small></div></div>
+</section>
+<!-- TOKEN LAB -->
+<section class="page" id="page-tokens">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 01 / INPUT REPRESENTATION</div><h1>从 Prompt 到 Token</h1></div><span class="status-pill"><i></i> 可交互实验</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<div class="lab-layout token-layout">
+<div class="panel input-panel"><div class="panel-head"><div><span class="step-kicker">STEP 01</span><h3>输入一段 Prompt</h3></div><span class="panel-icon">✎</span></div><label class="field-label" for="promptInput">你的输入内容</label><textarea id="promptInput" rows="4">帮我总结这份技术文档，并找出最重要的三个结论。</textarea><div class="input-footer"><span id="charCount">共 0 个字符</span><button class="btn btn-primary btn-small" id="tokenizeBtn">拆解成 Token <span>→</span></button></div><div class="hint-box"><b>试一试</b><div class="example-chips"><button data-prompt="Explain how a transformer uses self-attention.">英文句子</button><button data-prompt="请比较 RAG 和 Fine-tuning 的区别。">中英混合</button><button data-prompt="Agent = LLM + Tools + Loop + Memory">技术表达式</button></div></div></div>
+<div class="panel token-output-panel"><div class="panel-head"><div><span class="step-kicker">STEP 02</span><h3>Tokenizer 如何切分</h3></div><span class="tiny-label">教学模拟分词器</span></div><div class="token-stage"><div class="stage-label"><span>INPUT TEXT</span><span id="tokenCountLabel">0 TOKENS</span></div><div class="token-chips" id="tokenChips"><div class="empty-state"><div class="empty-icon">▦</div><b>等待输入</b><span>点击「拆解成 Token」，观察文本如何被切分</span></div></div><div class="token-legend"><span><i class="legend-blue"></i>中文片段</span><span><i class="legend-purple"></i>英文 / 数字</span><span><i class="legend-gray"></i>标点 / 空格</span></div></div><div class="stats-row"><div class="stat"><small>字符数</small><b id="statChars">—</b></div><div class="stat"><small>Token 数</small><b id="statTokens">—</b></div><div class="stat"><small>Token / 字符</small><b id="statRatio">—</b></div></div><div class="disclaimer">* 当前为教学级分词模拟器，非特定模型的真实 Token ID。真实切分需使用对应模型的 tokenizer。</div></div>
+<div class="panel token-inspector"><div class="panel-head"><div><span class="step-kicker">STEP 03</span><h3>观察单个 Token</h3></div><span class="panel-icon">⌕</span></div><div class="token-detail" id="tokenDetail"><div class="inspect-placeholder">点击上方任意 Token<br/>查看它的局部信息</div></div><div class="divider"></div></div>
+</div>
+<div class="section-heading compact-heading"><div><div class="eyebrow muted">FROM SYMBOLS TO VECTORS</div><h2>Token 如何变成模型可计算的向量？</h2><p>输入文本并运行，查看每个阶段的输入、输出与数值变化。</p></div></div>
+<div class="vector-conversion panel"><div class="conversion-step"><div class="conversion-icon token-icon">文</div><b>Token</b><small>输入片段</small></div><div class="conversion-arrow">→</div><div class="conversion-step"><div class="id-pill">ID  ·  id₁</div><b>Token ID</b><small>ID 输出</small></div><div class="conversion-arrow">→</div><div class="conversion-step"><div class="vector-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Embedding</b><small>数值向量</small></div><div class="conversion-arrow">+</div><div class="conversion-step"><div class="position-visual"><span>＋</span><i>0</i><i>1</i><i>2</i></div><b>位置信息</b><small>位置数据</small></div><div class="conversion-result"><b>进入 Transformer</b><span>向量序列 X = [x₁, x₂, …, xₙ]</span></div></div>
+<section aria-labelledby="embeddingPipelineHeading" class="embedding-pipeline panel">
+<div class="embedding-pipeline-head">
+<div><div class="eyebrow muted">FROM TEXT TO DENSE VECTOR</div><h3 id="embeddingPipelineHeading">Embedding 完整流水线：亲眼看见向量是怎样生成的</h3><p>运行流水线，逐步查看 Token、向量矩阵、Pooling 与最终向量。</p></div>
+<div class="embedding-mode-controls"><div aria-label="选择 Embedding 场景" class="embedding-mode-switch" role="group"><button class="active" data-embedding-mode="llm">LLM 输入向量</button><button data-embedding-mode="rag">RAG 文本向量</button></div><label class="embedding-pooling-control">Pooling <select id="embeddingPoolingSelect"><option value="mean">Mean Pooling</option><option value="cls">CLS Pooling</option></select></label></div>
+</div>
+<div class="embedding-input-row"><label for="embeddingTextInput">实验文本 / Chunk</label><textarea id="embeddingTextInput" rows="2">AI Agent 使用 Embedding 将文本转换成向量，方便进行语义检索。</textarea><div><button class="soft-btn" id="syncEmbeddingPrompt">同步上方 Prompt</button><button class="btn btn-primary btn-small" id="encodeEmbeddingText">重新向量化 ↗</button></div></div>
+<div aria-label="Embedding 处理步骤" class="embedding-stepper" id="embeddingSteps"></div>
+<div class="embedding-stage-layout">
+<div class="embedding-stage-main">
+<div class="embedding-stage-meta"><span id="embeddingStageKicker">STEP 01 / RAW TEXT</span><span class="simulated-pill">8 维教学计算 · 非真实模型权重</span></div>
+<h4 id="embeddingStageTitle">输入文本</h4>
+<div class="embedding-stage-io" id="embeddingStageIO"></div>
+<div class="embedding-formula" id="embeddingFormula"></div>
+<div class="embedding-stage-actions"><button class="soft-btn" disabled="" id="embeddingPrev">← 上一步</button><button class="btn btn-primary btn-small" id="embeddingNext">下一步：开始 Tokenize →</button></div>
+</div>
+<aside class="embedding-data-panel">
+<div class="embedding-data-head"><div><span class="step-kicker">NUMERICAL INSPECTOR</span><b id="embeddingMatrixTitle">数值观察区</b></div><span id="embeddingMatrixShape">等待运行</span></div>
+<div class="embedding-matrix" id="embeddingMatrix"><div class="embedding-matrix-empty">执行步骤后，这里会显示 Token ID、Embedding Matrix 和每一维的具体数值。</div></div>
+<div class="embedding-vector-preview"><b>向量分量 / 前 8 维</b><div class="embedding-vector-bars" id="embeddingVectorBars"><span>等待生成向量</span></div><code id="embeddingVectorText">[ — ]</code></div>
+</aside>
+</div>
+<div class="embedding-understanding-grid" id="embeddingUnderstanding"><div class="embedding-simulation-note"><span class="tiny-label">TEACHING DATA</span><b>当前为固定数值的教学演示</b><span>数值用于观察处理过程；技术原理请点击术语进入概念知识库。</span><button data-concept="Embedding Matrix" type="button">Embedding Matrix ↗</button><button data-concept="Sentence Embedding" type="button">Sentence Embedding ↗</button></div></div>
+</section>
+<div class="embedding-space-row"><div class="panel embedding-space-panel"><div class="panel-head"><div><span class="step-kicker">VECTOR SPACE · 3D PROJECTION</span><h3>把刚刚生成的向量投影到 3D 空间</h3><p>拖动旋转、缩放视图，点击点查看对应文本与投影坐标。</p></div><span class="tiny-label">向量数值投影</span></div><canvas height="245" id="embeddingCanvas"></canvas><div class="embedding-space-legend"><span><i></i> 中文片段</span><span><i></i> 英文 / 数字</span><span><i></i> 标点</span><b id="embeddingPointCount">0 points</b></div></div></div>
+</section>
+<!-- TRANSFORMER -->
+<section class="page" id="page-transformer">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 02 / THE ENGINE</div><h1>Transformer 内部运作</h1></div><span class="status-pill"><i></i> 可交互实验</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<section class="txe-lab panel" id="txeLab">
+  <div class="txe-topbar">
+    <div><span class="step-kicker">INTERACTIVE TRANSFORMER EXPLAINER · 教学模拟</span><h2>看见信息如何流过 Transformer</h2><p>参考 Polo Club 的 Transformer Explainer 可视化方式：输入、Embedding、Attention、MLP、概率输出联动展示。</p></div>
+    <div class="txe-status"><i></i> 纯教学数据 · 不加载模型</div><a class="btn btn-secondary" href="/transformer-explainer/" target="_blank" rel="noopener">打开 Transformer Explainer 独立演示 ↗</a>
+  </div>
+  <div class="txe-controls">
+    <label class="txe-prompt-label" for="txePrompt">输入一段文本，观察它如何逐步变成下一 Token</label>
+    <textarea id="txePrompt" rows="2">人工智能正在改变我们的工作方式</textarea>
+    <div class="txe-control-row"><div class="txe-examples"><button data-txe-example="The future of artificial intelligence is">英文示例</button><button data-txe-example="人工智能正在改变我们的工作方式">中文示例</button><button data-txe-example="Data visualization empowers users to">论文示例</button></div><button class="btn btn-primary" id="txeRun">运行可视化 ↗</button></div>
+  </div>
+  <div class="txe-token-strip"><div><small>INPUT TOKENS</small><b>输入序列</b></div><div class="txe-tokens" id="txeTokens"></div><span class="txe-token-count" id="txeTokenCount">0 tokens</span></div>
+  <div class="txe-canvas-wrap">
+    <svg class="txe-flow-svg" id="txeFlowSvg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="txeFlowGradient"><stop stop-color="#83a8f2"/><stop offset=".5" stop-color="#9c8ee8"/><stop offset="1" stop-color="#62c6ae"/></linearGradient></defs><path id="txePath1" d="M180 130 C260 130 270 130 350 130"/><path id="txePath2" d="M490 130 C560 130 580 130 650 130"/><path id="txePath3" d="M790 130 C850 130 870 130 930 130"/><circle r="5" fill="#83a8f2"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#txePath1"/></animateMotion></circle><circle r="5" fill="#a18ce8"><animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#txePath2"/></animateMotion></circle><circle r="5" fill="#62c6ae"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#txePath3"/></animateMotion></circle></svg>
+    <div class="txe-stage-grid" id="txeStageGrid">
+      <button class="txe-stage txe-embedding active" data-txe-stage="embedding"><span class="txe-stage-no">01</span><span class="txe-stage-icon">▦</span><b>Embedding</b><small>Token → Vector</small><div class="txe-stage-preview" id="txeEmbeddingPreview"></div></button>
+      <button class="txe-stage txe-attention" data-txe-stage="attention"><span class="txe-stage-no">02</span><span class="txe-stage-icon">◉</span><b>Self-Attention</b><small>Q · K · V</small><div class="txe-stage-preview" id="txeAttentionPreview"></div></button>
+      <button class="txe-stage txe-mlp" data-txe-stage="mlp"><span class="txe-stage-no">03</span><span class="txe-stage-icon">ƒ</span><b>MLP / FFN</b><small>Feature Transform</small><div class="txe-stage-preview" id="txeMlpPreview"></div></button>
+      <button class="txe-stage txe-output" data-txe-stage="output"><span class="txe-stage-no">04</span><span class="txe-stage-icon">▥</span><b>Probabilities</b><small>Next Token</small><div class="txe-stage-preview" id="txeOutputPreview"></div></button>
+    </div>
+  </div>
+  <div class="txe-detail" id="txeDetail" aria-live="polite"><div class="txe-detail-head"><div><small>01 / TOKEN EMBEDDING</small><h3>Token 如何变成向量？</h3></div><span>点击上方模块切换观察</span></div><div class="txe-detail-content" id="txeDetailContent"></div></div>
+  <div class="txe-lower-grid"><div class="txe-panel"><div class="txe-panel-head"><div><small>ATTENTION MAP</small><b>Token 之间的信息关联</b></div><span>选择行查看 Query</span></div><div id="txeAttentionMap" class="txe-attention-map"></div></div><div class="txe-panel"><div class="txe-panel-head"><div><small>NEXT TOKEN PREDICTION</small><b>下一个 Token 候选概率</b></div><label class="txe-temp">Temperature <input id="txeTemp" type="range" min="0.3" max="1.8" step="0.1" value="0.8"><b id="txeTempValue">0.8</b></label></div><div id="txeProbabilities" class="txe-probabilities"></div><div class="txe-picked" id="txePicked">等待运行</div></div></div>
+  <div class="txe-foot"><span>视觉参考：<a href="https://github.com/poloclub/transformer-explainer" target="_blank" rel="noreferrer">poloclub/transformer-explainer</a> · 本页为 AI Learning Lab 的中文教学适配实现。</span><span>数值为固定教学网络的计算结果，不是 GPT-2 真实权重或激活值。</span></div>
+</section>
+<div class="transformer-workbench">
+<div class="panel workbench-main"><div class="panel-head"><div><span class="step-kicker">STAGE INDEX · 外层计算阶段导航</span><h3>信息如何穿过 Transformer</h3></div><div class="trace-controls"><button class="btn btn-secondary btn-small" id="transformerReset">重置</button><button class="btn btn-primary btn-small" id="transformerNext">执行下一步 →</button></div></div>
+<div class="transformer-flow" id="transformerFlow">
+<div class="flow-node active" data-stage="0"><div class="flow-node-icon">▦</div><b>Token Embedding</b><small>文本 → 向量</small><span class="flow-index">01</span></div><div class="flow-connector"><i></i></div>
+<div class="flow-node" data-stage="1"><div class="flow-node-icon">↕</div><b>Position</b><small>注入位置信息</small><span class="flow-index">02</span></div><div class="flow-connector"><i></i></div>
+<div class="flow-node" data-stage="2"><div class="flow-node-icon">◉</div><b>Self-Attention</b><small>计算 Token 关联</small><span class="flow-index">03</span></div><div class="flow-connector"><i></i></div>
+<div class="flow-node" data-stage="3"><div class="flow-node-icon">ƒ</div><b>MLP / FFN</b><small>非线性变换</small><span class="flow-index">04</span></div><div class="flow-connector"><i></i></div>
+<div class="flow-node" data-stage="4"><div class="flow-node-icon">▥</div><b>Logits</b><small>词表打分</small><span class="flow-index">05</span></div><div class="flow-connector"><i></i></div>
+<div class="flow-node" data-stage="5"><div class="flow-node-icon">✦</div><b>Decode</b><small>选择下一个 Token</small><span class="flow-index">06</span></div>
+</div>
+<div class="stage-explanation" id="stageExplanation"><div class="stage-number">01</div><div><b>Token Embedding：先把 Token 映射到向量空间</b><p>本步输出会在下方可视化；点击节点或执行下一步查看变化。</p></div><button class="inline-link" data-concept="Embedding">概念详情 ↗</button></div>
+</div>
+<div class="panel model-input"><div class="panel-head"><div><span class="step-kicker">INPUT SEQUENCE</span><h3>当前输入序列</h3></div><span class="tiny-label">来自 Prompt 实验</span></div><div class="sequence-preview" id="transformerTokens"><span>帮我</span><span>总结</span><span>技术</span><span>文档</span><span>。</span></div><div class="divider"></div><div class="model-facts"><div><small>当前层数</small><b>示意 · 1 / N</b></div><div><small>注意力类型</small><b>Self-Attention</b></div><div><small>计算方向</small><b>Decoder · Causal</b></div></div></div>
+</div>
+<section class="panel transformer-logic-panel" id="transformerLogicPanel">
+  <div class="logic-panel-head">
+    <div><span class="step-kicker">LIVE COMPUTATION · 教学计算引擎</span><h3>看见这一层内部究竟算了什么</h3><p>每个计算动作都会展示本步的输入、公式和输出；矩阵、分数、激活值与候选词由同一份教学计算结果推导。数值来自固定教学权重，不是真实模型参数。</p></div>
+    <div class="logic-head-actions"><span class="logic-sim-badge"><i></i> 4 维教学网络</span><button class="btn btn-secondary btn-small" id="logicReplay">重新演算本步 ↻</button></div>
+  </div>
+  <div class="logic-stage-meta"><span id="logicStageName">01 / TOKEN LOOKUP</span><span id="logicStageProgress">当前计算 · 1 / 6</span></div>
+  <div class="logic-substep-nav"><button class="btn btn-secondary btn-small" id="logicStepPrev" disabled>← 上一个计算动作</button><strong id="logicSubstepLabel">内部动作 1 / 2 · 定位 Token ID</strong><button class="btn btn-secondary btn-small" id="logicStepNext">执行下一个计算动作 →</button></div>
+  <div class="logic-stage-host" id="transformerLogicStage" aria-live="polite"><div class="logic-empty">正在准备教学计算图……</div></div>
+  <div class="logic-panel-foot"><span>演示说明：固定教学权重 + 实际矩阵运算；可重复运行，输入变化会改变中间结果。</span><button class="inline-link" data-concept="Transformer">Transformer 结构 ↗</button></div>
+</section>
+<div class="attention-grid">
+<div class="panel attention-panel"><div class="panel-head"><div><span class="step-kicker">ZOOM IN · ATTENTION</span><h3>Attention 权重矩阵</h3><p>点击矩阵中的 Token 行，查看当前行的权重分布。</p></div><button class="text-action" data-concept="Self-Attention">Attention 原理 ↗</button></div><div class="attention-content"><div class="attention-matrix-wrap"><div class="matrix-caption">QUERY ↓ / KEY → · CAUSAL MASK DEMO</div><div class="attention-matrix" id="attentionMatrix"><div class="matrix-empty">先生成 Token 序列</div></div></div><div class="attention-detail" id="attentionDetail"><div class="attention-detail-top"><span>当前 Query</span><b>未选择</b></div><div class="attention-bars" id="attentionBars"></div></div></div><div class="attention-formula"><span>Q = XWq</span><span>K = XWk</span><span>V = XWv</span><b>Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V</b></div><div class="disclaimer">* 注意力热力图采用教学模拟权重，用于展示“信息关联”的计算形态，不是任何真实模型的内部 Attention 读数。</div></div>
+<div class="panel qkv-panel"><div class="panel-head"><div><span class="step-kicker">THE MECHANISM</span><h3>Q / K / V 是什么？</h3></div></div><div class="qkv-stack"><div class="qkv-item q-item"><div class="qkv-symbol">Q</div><div><b>Query · 查询</b><small>Q 向量</small></div><button data-concept="Query">?</button></div><div class="qkv-item k-item"><div class="qkv-symbol">K</div><div><b>Key · 键</b><small>K 向量</small></div><button data-concept="Key">?</button></div><div class="qkv-item v-item"><div class="qkv-symbol">V</div><div><b>Value · 值</b><small>V 向量</small></div><button data-concept="Value">?</button></div></div></div>
+</div>
+<div class="panel transformer-block-panel"><div class="panel-head"><div><span class="step-kicker">INSIDE A TRANSFORMER BLOCK</span><h3>Transformer Block 结构</h3></div><button class="text-action" data-concept="MLP / FFN">查看 FFN 原理 ↗</button></div><div class="block-anatomy"><div class="block-part"><span class="block-part-no">01</span><div class="block-part-icon">◎</div><b>Multi-Head Attention</b><button data-concept="Attention">多头注意力 ↗</button></div><div class="block-plus">+</div><div class="block-part"><span class="block-part-no">02</span><div class="block-part-icon norm-icon">↗</div><b>Residual + Norm</b><button data-concept="Residual Connection">残差连接 ↗</button></div><div class="block-plus">+</div><div class="block-part"><span class="block-part-no">03</span><div class="block-part-icon ffn-icon">ƒ</div><b>MLP / FFN</b><button data-concept="MLP / FFN">前馈网络 ↗</button></div><div class="block-plus">+</div><div class="block-part"><span class="block-part-no">04</span><div class="block-part-icon norm-icon">↗</div><b>Residual + Norm</b><button data-concept="Layer Normalization">归一化 ↗</button></div></div></div>
+<div class="panel decoding-panel"><div class="panel-head"><div><span class="step-kicker">FROM LOGITS TO OUTPUT</span><h3>模型如何选出下一个 Token？</h3><p>拖动参数并重新抽样，观察候选排名与输出变化。</p></div><span class="tiny-label">可调参数</span></div><div class="decode-controls"><div class="control-block"><label for="temperature">Temperature <b id="temperatureValue">0.8</b></label><input id="temperature" max="2" min="0.1" step="0.1" type="range" value="0.8"/><div class="range-ends"><span>更确定</span><span>更多样</span></div></div><div class="control-block"><label for="topK">Top-K <b id="topKValue">5</b></label><input id="topK" max="8" min="1" step="1" type="range" value="5"/><div class="range-ends"><span>只留最可能</span><span>扩大候选</span></div></div></div><div class="decode-visual"><div class="logits-column"><div class="decode-label">LOGITS / RAW SCORES</div><div class="candidate-bars" id="logitsBars"></div></div><div class="decode-arrow">→</div><div class="topk-column"><div class="decode-label">TOP-K CANDIDATES</div><div class="candidate-bars" id="topkBars"></div></div><div class="decode-arrow">→</div><div class="output-column"><div class="decode-label">NEXT TOKEN</div><div class="chosen-token" id="chosenToken">智能</div><small>教学抽样结果</small><button class="btn btn-secondary btn-small" id="sampleAgain">重新抽样 ↻</button></div></div><div class="decode-explain" id="decodeExplain">调整 Temperature 或 Top-K，然后重新抽样查看当前结果。</div><div class="generation-demo"><div><span class="decode-label">AUTOREGRESSIVE GENERATION</span><b>把“下一个 Token”重复多次，就得到完整输出</b><p>点击逐步生成，观察输出序列逐个增长。</p></div><div class="generated-sequence" id="generatedSequence"><span class="generation-empty">等待生成……</span></div><div class="generation-actions"><button class="btn btn-secondary btn-small" id="generateNext">逐步生成 Token →</button><button class="inline-link" id="resetGeneration">重置输出</button><span id="generationProgress">0 / 8</span></div></div><div class="disclaimer">* 候选分数与抽样结果为可交互的教学数据。真实模型使用其完整词表 logits，具体解码实现因模型与推理框架而异。</div></div>
+</section>
+<!-- RAG -->
+<!-- ADDITIONAL TRANSFORMER MODEL PAGE -->
+<section class="page" id="page-semantic">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 07 / EMBEDDING &amp; VECTOR STORE</div><h1>语义空间：把意思变成距离</h1></div><span class="status-pill"><i></i> 本地向量实验</span><span class="concept-hint">拖拽旋转 · 点击句子查看邻居</span></div>
+
+<section aria-labelledby="semSpaceHeading" class="panel sem-space-panel">
+<div class="panel-head">
+<div>
+<span class="step-kicker">01 / EMBEDDING · SEMANTIC SPACE</span>
+<h3 id="semSpaceHeading">句子落在哪里：一个可以拖动的向量空间</h3>
+<p>编码器把每句话压成一串数字；意思相近的句子，在这个空间里彼此靠近。</p>
+</div>
+<button class="soft-btn sem-reset" id="semViewReset" type="button">重置视角 ↻</button>
+</div>
+<div class="sem-space-layout">
+<div class="sem-canvas-wrap">
+<canvas aria-label="句子向量在三维语义空间中的分布，可拖拽旋转" id="semanticCanvas" role="img"></canvas>
+<div class="sem-canvas-hud"><span>20 维 → 3 维示意投影</span><span id="semViewChip">自动旋转 · 拖拽接管</span></div>
+</div>
+<aside class="sem-side">
+<div class="sem-side-head"><b>句子 → 向量</b><span id="semVectorMeta">20 维 · 示意</span></div>
+<div id="semSentenceList"></div>
+<div class="sem-bar-head"><b>选中句子的向量 · 前 10 维</b><span>负 ← 0 → 正</span></div>
+<div id="semBarList"></div>
+<div class="sem-legend" id="semLegend"></div>
+</aside>
+</div>
+<p class="sem-readout" id="semReadout">选择右侧任意句子，查看它在空间里的位置与最近邻。</p>
+<p class="disclaimer">* 向量与簇中心均为教学示意，用来演示「语义相近 → 距离接近」。真实编码器常见 768 / 1024 维，相似度多用余弦距离。</p>
+</section>
+
+<section aria-labelledby="semStoreHeading" class="panel sem-store-panel">
+<div class="panel-head">
+<div>
+<span class="step-kicker">02 / VECTOR STORE · HNSW INDEX</span>
+<h3 id="semStoreHeading">向量库：在 120 条记录里找到最近的几条</h3>
+<p>一条记录由「向量 + 原文 + 元数据」组成。HNSW 把它们组织成分层图：上层节点少、跨度大，下层密集、负责局部精扫。</p>
+</div>
+<div class="sem-store-actions"><button class="btn btn-secondary btn-small" id="semBuildReset" type="button">重新建库 ↻</button><button class="btn btn-primary btn-small" id="semQueryRun" type="button">跑一次最近邻查询 →</button></div>
+</div>
+<div class="sem-store-layout">
+<div class="sem-graph-card">
+<div class="sem-graph-head"><span>HNSW 三层图 · 抽样节点</span><div class="sem-layer-legend"><span><i style="background:#8265e8"></i>L2 入口</span><span><i style="background:#4384f5"></i>L1 稀疏</span><span><i style="background:#20a77b"></i>L0 全量</span></div></div>
+<svg aria-label="HNSW 分层图：上层稀疏跳跃，下层密集精扫" id="semHnswSvg" role="img" viewBox="0 0 640 320"></svg>
+<div class="sem-graph-foot">上层稀疏：大步跳跃，快速缩小范围　·　下层密集：局部精扫，算精确距离</div>
+</div>
+<div class="sem-store-side">
+<div class="sem-stats">
+<div class="sem-stat"><small>已入库</small><b id="semStatRecords">0<em>/120</em></b></div>
+<div class="sem-stat"><small>图边数</small><b id="semStatEdges">0</b></div>
+<div class="sem-stat"><small>构建耗时</small><b id="semStatBuild">0.0s</b></div>
+</div>
+<div class="sem-filter">
+<b>元数据过滤</b>
+<div class="sem-filter-row" id="semFilterRow"><button class="on" data-sem-filter="全部" type="button">全部</button><button data-sem-filter="2024" type="button">2024</button><button data-sem-filter="售后" type="button">售后</button><button data-sem-filter="英文" type="button">英文</button></div>
+<p id="semFilterOut">当前过滤：<b>全部</b> · 命中 120 / 120 条记录</p>
+</div>
+<div class="sem-compare">
+<b>一次查询访问了多少向量</b>
+<div class="sem-compare-row"><span>暴力扫描</span><div class="sem-compare-track"><i class="brute" id="semBruteBar"></i></div><b id="semBruteVal">120 次</b></div>
+<div class="sem-compare-row"><span>HNSW</span><div class="sem-compare-track"><i class="hnsw" id="semHnswBar"></i></div><b id="semHnswVal">—</b></div>
+<p id="semCompareOut">点击「跑一次最近邻查询」，观察三层图如何逐层缩小范围。</p>
+</div>
+<div class="sem-record">
+<b>一条记录的三件套</b>
+<div class="sem-record-row"><i class="r-vec">V</i><span>向量 · 20 维示意</span><em>负责相似度</em></div>
+<div class="sem-record-row"><i class="r-doc">¶</i><span>原文片段 · 180 字</span><em>负责喂给模型</em></div>
+<div class="sem-record-row"><i class="r-meta">#</i><span>元数据 · 2024 / 售后</span><em>负责过滤与权限</em></div>
+</div>
+</div>
+</div>
+<p class="disclaimer">* 图中节点为抽样示意，记录数与耗时为教学数据。真实 HNSW 的层数、每层连边数 M 与搜索宽度 ef 由建库参数决定，并在「召回率 ↔ 延迟」之间取舍。</p>
+</section>
+</section>
+<section class="page" id="page-model">
+  <div class="page-title-row model-page-title">
+    <div>
+      <div class="eyebrow muted">OPEN-SOURCE MODEL INTERFACE · ADDITIONAL LAB</div>
+      <h1>Transformer Explainer · Model 界面</h1>
+      <p>GitHub 原版 Model 页面以独立全屏方式打开，避免嵌入主站后被侧栏挤压或裁切。</p>
+    </div>
+    <span class="status-pill"><i></i> 本地静态运行</span>
+  </div>
+  <div class="model-launch-card panel">
+    <div class="model-launch-art" aria-hidden="true">TE</div>
+    <div class="model-launch-copy">
+      <span class="step-kicker">ORIGINAL PROJECT · FULL VIEWPORT</span>
+      <h2>Transformer Explainer 原版 Model 界面</h2>
+      <p>此页面保留 GitHub 项目的原始 1300px 教学画布、Sankey 数据流、Embedding、Q/K/V、Attention、MLP、概率与采样面板。为避免 iframe 宽度不足导致右侧内容被裁切，点击后将在当前窗口独立打开；原版页面顶部提供返回 AI Learning Lab 的入口。</p>
+      <div class="upstream-explainer-meta"><span>GitHub：poloclub/transformer-explainer</span><span>MIT License</span><span>本地静态资源</span></div>
+      <a class="btn btn-primary model-launch-button" href="/transformer-explainer/">进入完整 Model 界面 <span>↗</span></a>
+    </div>
+  </div>
+  <div class="model-offline-note panel">
+    <b>关于离线交互模式</b>
+    <p>当前随项目提供的是五组原仓库预计算示例。示例切换、Temperature、Top-K / Top-P、Attention 与各层可视化可交互；自由 Prompt 推理需要额外 GPT-2 ONNX 权重与 Tokenizer 资源，本离线包未包含这些大文件，因此不会把模拟结果冒充真实推理。</p>
+  </div>
+</section>
+<section class="page" id="page-rag">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 03 / RETRIEVAL AUGMENTED GENERATION</div><h1>RAG：让模型先查资料，再回答</h1></div><span class="status-pill"><i></i> 本地数据实验</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<div class="rag-stepper" id="ragStepper"><div class="rag-step active" data-rag-step="0"><span>01</span><b>加载文档</b></div><i>→</i><div class="rag-step" data-rag-step="1"><span>02</span><b>解析清洗</b></div><i>→</i><div class="rag-step" data-rag-step="2"><span>03</span><b>切分 Chunk</b></div><i>→</i><div class="rag-step" data-rag-step="3"><span>04</span><b>Embedding</b></div><i>→</i><div class="rag-step" data-rag-step="4"><span>05</span><b>向量存储</b></div><i>→</i><div class="rag-step" data-rag-step="5"><span>06</span><b>检索生成</b></div></div>
+<div class="rag-workspace">
+<div class="panel rag-source-panel"><div class="panel-head"><div><span class="step-kicker">01 / DOCUMENT LOADER</span><h3>加载你的知识文档</h3></div><span class="panel-icon">⇧</span></div><div class="upload-zone" id="uploadZone"><input accept=".txt,.md,.csv,.json,.log" hidden="" id="fileInput" type="file"/><div class="upload-icon">↑</div><b>拖入文件，或点击上传</b><span>支持 TXT / MD / CSV / JSON / LOG，文件仅在当前浏览器内处理</span><button class="btn btn-secondary btn-small" id="chooseFile">选择本地文件</button><div class="file-name" id="fileName"></div></div><div class="or-divider"><span>或直接编辑示例文档</span></div><label class="field-label" for="ragDocument">文档内容</label><textarea class="document-textarea" id="ragDocument" rows="9"># AI Agent 入门指南
+
+## 什么是 Agent
+AI Agent 是以大语言模型为核心，能够根据目标进行推理、调用工具、观察结果并继续行动的软件系统。它不只是生成一段文本，而是可以围绕任务进行多步执行。
+
+## Agent 的核心循环
+一个典型 Agent Loop 包括：接收目标、让 LLM 判断下一步、选择并调用工具、观察工具返回结果、更新上下文，然后继续循环，直到任务完成或触发停止条件。
+
+## 什么是 RAG
+RAG（Retrieval-Augmented Generation）是一种检索增强生成方式。系统先从外部知识库检索与问题相关的文档片段，再把这些片段加入模型上下文，由模型基于检索结果生成回答。
+
+## RAG 的典型流程
+文档加载、格式解析、数据清洗、文本切分（Chunking）、Embedding 向量化、向量数据库存储。用户提问时，对问题进行向量化，执行相似度检索，选出 Top-K 片段，最后将问题和片段组装成 Prompt。
+
+## Embedding 与向量数据库
+Embedding 模型把文本映射到高维稠密向量。语义相近的文本在向量空间中通常更接近。向量数据库负责存储向量及其元数据，并支持近邻搜索。
+
+## Harness Engineering
+Harness 是围绕模型和 Agent Loop 的运行时工程体系，通常包括工具注册与权限、状态管理、超时重试、预算控制、上下文组装、人工审批、日志追踪和评测等能力。</textarea><div class="source-actions"><button class="btn btn-primary btn-small" id="loadDocument">加载并解析文档 →</button><button class="inline-link" id="restoreSample">恢复示例</button></div></div>
+<div class="panel rag-pipeline-panel"><div class="panel-head"><div><span class="step-kicker">02 — 05 / INGESTION PIPELINE</span><h3>数据如何进入向量知识库</h3></div><span class="tiny-label" id="ragStatus">等待加载</span></div><div class="pipeline-vertical" id="pipelineSteps"><div class="pipeline-item current" data-pipeline="load"><span class="pipe-icon">⇧</span><div><b data-concept="Text Encoding">Document Loader</b><small>读取文件内容与元信息</small></div><em>等待</em></div><div class="pipeline-item" data-pipeline="parse"><span class="pipe-icon">¶</span><div><b>Parse &amp; Clean</b><small>格式解析、去重、空白归一</small></div><em>等待</em></div><div class="pipeline-item" data-pipeline="chunk"><span class="pipe-icon">▥</span><div><b data-concept="Chunking">Chunking</b><small>按长度 / 结构切分，保留重叠</small></div><em>等待</em></div><div class="pipeline-item" data-pipeline="embed"><span class="pipe-icon">⠿</span><div><b data-concept="Text Encoding">Embedding / Encoding</b><small>把文本编码为数值向量</small></div><em>等待</em></div><div class="pipeline-item" data-pipeline="store"><span class="pipe-icon">▦</span><div><b data-concept="Vector Database">Vector Store</b><small>向量、文本与元数据关联存储</small></div><em>等待</em></div></div><div class="rag-stage-lab" id="ragStageLab"><div class="rag-stage-empty"><b>等待执行数据流水线</b><span>每一步会真实更新当前教学数据：清洗文本、生成 Chunk、计算向量并写入本地索引。</span></div></div><div class="rag-config"><div class="config-title">数据处理参数 <span>可调整</span></div><div class="config-row"><label for="chunkSize">Chunk 大小 <b id="chunkSizeValue">180 字符</b></label><input id="chunkSize" max="400" min="80" step="20" type="range" value="180"/></div><div class="config-row"><label for="chunkOverlap">Overlap 重叠 <b id="chunkOverlapValue">30 字符</b></label><input id="chunkOverlap" max="100" min="0" step="5" type="range" value="30"/></div><div class="clean-options"><label><input checked="" id="cleanWhitespace" type="checkbox"/> 归一化多余空白</label><label><input checked="" id="cleanDuplicates" type="checkbox"/> 删除重复段落</label><label><input id="cleanBoilerplate" type="checkbox"/> 清除常见页眉页脚</label></div></div></div>
+<div class="panel rag-inspect-panel"><div class="panel-head"><div><span class="step-kicker">DATA INSPECTOR</span><h3>查看 Chunk 与向量</h3></div><span class="count-chip" id="chunkCount">0 CHUNKS</span></div><div class="inspector-tabs"><button class="active" data-inspect="chunks">文本切片</button><button data-inspect="vectors">向量预览</button><button data-inspect="cleaning">清洗记录</button></div><div class="rag-inspector" id="ragInspector"><div class="inspect-empty"><div>▤</div><b>等待文档处理</b><span>加载文档后，这里会展示每个 Chunk 的内容和元数据。</span></div></div><div class="disclaimer">* 本实验使用可解释的本地教学向量编码器进行演示，不是真实语义 Embedding 模型。真实项目需接入 embedding 模型与向量数据库。</div></div>
+</div>
+<div class="panel retrieval-panel"><div class="panel-head"><div><span class="step-kicker">06 / RETRIEVE &amp; GENERATE</span><h3>提问：系统会检索哪些内容？</h3><p>输入问题并执行检索，查看命中的 Chunk、排名和来源。</p></div><span class="tiny-label">需要先加载文档</span></div><div class="query-row"><input id="ragQuery" placeholder="输入你想问的问题…" value="Agent 的核心循环包含哪些步骤？"/><label>Top-K <select id="ragTopK"><option>2</option><option selected="">3</option><option>4</option><option>5</option></select></label><button class="btn btn-primary" disabled="" id="retrieveBtn">开始检索 <span>→</span></button></div><div class="retrieval-result" id="retrievalResult"><div class="retrieval-placeholder"><span>⌕</span><b>等待检索</b><small>完成文档加载后，点击「开始检索」查看召回结果。</small></div></div><div class="rag-answer" hidden="" id="ragAnswer"></div></div>
+<div class="panel sem-deep-link">
+<div><span class="step-kicker">DEEP DIVE · SEMANTIC SPACE &amp; HNSW</span><b>把「语义距离」和「索引跳跃」看得更清楚</b><p>上面是流水线视角。语义空间实验把句子放进可拖动的 3D 空间，向量库实验演示 HNSW 三层图与暴力扫描的差距。</p></div>
+<button class="btn btn-secondary btn-small" data-go="semantic" type="button">进入语义空间实验 ↗</button>
+</div>
+</section>
+<!-- AGENT -->
+<section class="page" id="page-agent">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 04 / FROM PROMPT TO HARNESS</div><h1>Agent 的工程演进路径</h1></div><span class="status-pill"><i></i> 路径探索</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<div class="evolution-tabs" id="agentTabs"><button class="active" data-agent-level="0"><span>01</span><b>Prompt<br/>Engineering</b><small>把问题说明白</small></button><div class="tab-arrow">→</div><button data-agent-level="1"><span>02</span><b>Context<br/>Engineering</b><small>把信息准备好</small></button><div class="tab-arrow">→</div><button data-agent-level="2"><span>03</span><b>Loop<br/>Engineering</b><small>让它持续行动</small></button><div class="tab-arrow">→</div><button data-agent-level="3"><span>04</span><b>Harness<br/>Engineering</b><small>让系统可靠运行</small></button><div class="tab-arrow">→</div><button data-agent-level="4"><span>05</span><b>Bounded<br/>RSI</b><small>先测试再改进</small></button></div>
+<div class="agent-detail-layout"><div class="panel agent-architecture"><div class="panel-head"><div><span class="step-kicker" id="agentStageKicker">STAGE 01 / INSTRUCTION DESIGN</span><h3 id="agentStageTitle">Prompt Engineering：把问题说明白</h3></div><span class="tiny-label" id="agentStageTag">提示词设计</span></div><p class="agent-description" id="agentStageDesc">切换阶段或运行统一任务，查看当前架构节点与执行轨迹。</p><div class="architecture-canvas" id="agentArchitecture"><div class="arch-node user-node">用户目标</div><div class="arch-arrow">→</div><div class="arch-node prompt-node">Prompt 模板</div><div class="arch-arrow">→</div><div class="arch-node llm-node">LLM</div><div class="arch-arrow">→</div><div class="arch-node answer-node">输出答案</div></div><div class="architecture-caption" id="architectureCaption">下方为当前阶段的节点顺序示意；运行后可逐步检查每一步的输出。</div></div>
+<div class="panel agent-compare"><div class="panel-head"><div><span class="step-kicker">WHY EVOLVE?</span><h3>阶段能力状态</h3></div></div><div class="capability-list" id="capabilityList"><div><i class="cap-on">✓</i><span>明确指令与输出格式</span></div><div><i class="cap-off">—</i><span>动态上下文与长期记忆</span></div><div><i class="cap-off">—</i><span>工具调用与多步执行</span></div><div><i class="cap-off">—</i><span>权限、重试、评测与追踪</span></div></div></div></div>
+<div class="panel agent-trace-panel"><div class="panel-head"><div><span class="step-kicker">TEACHING TRACE · 模拟执行轨迹</span><h3>同一个任务，系统内部发生了什么变化？</h3><p>统一任务：查询未来三天气温、计算平均值并生成建议。使用预设数据，不联网。</p></div><button class="btn btn-primary btn-small" id="runAgentTrace">运行当前架构 <span>→</span></button></div><div class="agent-trace" id="agentTrace"><div class="trace-placeholder"><span>▶</span><b>点击运行，之后一次只看一步；读完当前步骤再继续</b><small>切换上方工程阶段，观察相同任务的执行方式变化。</small></div></div></div>
+
+<div class="beyond-harness"><div class="beyond-heading"><div><div class="eyebrow muted">BEYOND THE HARNESS</div><h3>Harness 之后，Agent 还在继续进化</h3><p>选择一个技术名词，打开独立知识库。</p></div><span class="tiny-label">进阶方向</span></div><div class="beyond-grid"><article><div class="beyond-icon always-icon">◷</div><div><b>Always-on Agent · 持续在线</b><button data-concept="Always-on Agent">查看概念 ↗</button></div></article><article><div class="beyond-icon rsi-icon">⟳</div><div><b>Recursive Self-Improvement · 递归自我改进</b><button data-concept="Recursive Self-Improvement (RSI)">查看概念 ↗</button></div></article></div></div>
+</section>
+<!-- EVOLUTION -->
+<section class="page" id="page-inference">
+<div class="page-title-row"><div><div class="eyebrow muted">LAB 05 / LLM INFERENCE SYSTEMS</div><h1>LLM 推理工程：从 Token 到服务</h1></div><span class="status-pill"><i></i> 可交互估算</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<div class="inference-lab panel">
+<div class="inference-controls">
+<div class="panel-head"><div><span class="step-kicker">CONFIGURE THE WORKLOAD</span><h3>调整推理参数</h3><p>调整左侧参数后运行，观察右侧估算结果。</p></div><span class="tiny-label">7B MODEL · ILLUSTRATIVE</span></div>
+<label class="inference-field"><span><b>输入上下文长度</b><output id="ctxValue">4096 Tokens</output></span><input id="ctxRange" max="16384" min="512" step="512" type="range" value="4096"/><small>运行后查看资源估算的变化。</small></label>
+<label class="inference-field"><span><b>生成长度</b><output id="outValue">256 Tokens</output></span><input id="outRange" max="2048" min="32" step="32" type="range" value="256"/><small>运行后查看 Decode 侧的估算变化。</small></label>
+<label class="inference-field"><span><b>并发序列数</b><output id="batchValue">4 路</output></span><input id="batchRange" max="32" min="1" step="1" type="range" value="4"/><small>运行后查看并发与缓存指标变化。</small></label>
+<label class="inference-field"><span><b>模型权重精度</b><output id="precisionValue">FP16</output></span><select id="precisionSelect"><option value="2">FP16 / BF16</option><option value="1">INT8</option><option value="0.5">INT4</option></select><small>运行后查看当前精度对应的估算值。</small></label>
+<label class="inference-toggle"><input checked="" id="kvToggle" type="checkbox"/><span><b>启用 KV Cache</b><small>切换开关后，比较缓存开启与关闭时的资源估算。</small></span></label>
+<button class="btn btn-primary" id="runInference">运行推理流程 →</button>
+</div>
+<div class="inference-results">
+<div class="panel-head"><div><span class="step-kicker">RESOURCE ESTIMATE</span><h3>资源变化面板</h3><p>参数变化后，右侧指标会同步更新。</p></div><span class="tiny-label">APPROX. GiB</span></div>
+<div class="inference-metrics"><article><small>模型权重</small><b id="weightMemory">13.04 GiB</b><span>7B × 每参数字节数</span></article><article><small>KV Cache</small><b id="kvMemory">2.00 GiB</b><span id="kvState">已启用 · FP16 Cache</span></article><article class="metric-total"><small>权重 + KV Cache</small><b id="totalMemory">15.04 GiB</b><span>未包含运行时和激活开销</span></article></div>
+<div class="memory-bar-wrap"><div class="memory-bar-title"><b>显存构成（估算）</b><span id="memoryScale">模型权重 86.7% · KV Cache 13.3%</span></div><div class="memory-bar"><i id="weightBar"></i><i id="kvBar"></i></div><div class="memory-legend"><span><i></i>模型权重</span><span><i></i>KV Cache</span></div></div>
+<div class="inference-insight" id="inferenceInsight">KV Cache 已开启：历史 K/V 会被复用，减少重复投影计算；但缓存本身会占用显存。</div>
+<div class="inference-flow" id="inferenceFlow"><div class="trace-empty">调整参数后，点击「运行推理流程」。</div></div>
+</div>
+</div>
+</section>
+<section class="page" id="page-evolution">
+<div class="page-title-row"><div><div class="eyebrow muted">MAP / THE EVOLUTION OF AI SYSTEMS</div><h1>AI 技术进化图谱</h1></div><span class="status-pill"><i></i> 可点击图谱</span><span class="concept-hint">技术名词可点击查看概念</span></div>
+<div class="timeline-panel panel"><div class="panel-head"><div><span class="step-kicker">A SHORT HISTORY</span><h3>AI 能力演进时间线</h3><p>点击时间节点，查看对应阶段与概念入口。</p></div><span class="tiny-label">点击时间节点</span></div><div class="timeline" id="timeline"><div class="timeline-item active" data-era="0"><div class="timeline-dot"></div><small>2013 前后</small><b>词向量表示</b></div><div class="timeline-item" data-era="1"><div class="timeline-dot"></div><small>2017</small><b>Transformer</b></div><div class="timeline-item" data-era="2"><div class="timeline-dot"></div><small>2018–2021</small><b>预训练大模型</b></div><div class="timeline-item" data-era="3"><div class="timeline-dot"></div><small>2022–2023</small><b>指令跟随与工具使用</b></div><div class="timeline-item" data-era="4"><div class="timeline-dot"></div><small>2023–2024</small><b>RAG 与 Agent 工作流</b></div><div class="timeline-item" data-era="5"><div class="timeline-dot"></div><small>持续演进</small><b>Harness / 多模态 / 评测</b></div></div><div class="era-detail" id="eraDetail"><span class="era-year">2013 前后</span><div><b>词向量：让语言进入可计算的空间</b></div><button class="inline-link" data-concept="Embedding">概念卡片 ↗</button></div></div>
+<div class="map-section-heading"><div><div class="eyebrow muted">CAPABILITY MAP</div><h2>技术之间如何连接？</h2><p>点击图谱节点，打开对应概念详情。</p></div></div>
+<div class="capability-map panel"><div class="map-lane"><div class="lane-label">模型基础</div><button class="map-node node-core" data-concept="LLM"><b>LLM</b></button><span class="map-link">→</span><button class="map-node" data-concept="Transformer"><b>Transformer</b></button><span class="map-link">→</span><button class="map-node" data-concept="Attention"><b>Attention</b></button></div><div class="map-lane"><div class="lane-label">知识增强</div><button class="map-node" data-concept="Embedding"><b>Embedding</b></button><span class="map-link">→</span><button class="map-node" data-concept="Vector Database"><b>Vector DB</b></button><span class="map-link">→</span><button class="map-node node-green" data-concept="RAG"><b>RAG</b></button></div><div class="map-lane"><div class="lane-label">行动能力</div><button class="map-node" data-concept="Tool Calling"><b>Tool Calling</b></button><span class="map-link">→</span><button class="map-node" data-concept="Agent Loop"><b>Agent Loop</b></button><span class="map-link">→</span><button class="map-node node-orange" data-concept="Harness"><b>Harness</b></button></div><div class="map-lane"><div class="lane-label">可靠运行</div><button class="map-node" data-concept="Memory"><b>Memory</b></button><span class="map-link">+</span><button class="map-node" data-concept="Evaluation"><b>Evaluation</b></button><span class="map-link">+</span><button class="map-node node-pink" data-concept="Observability"><b>Observability</b></button></div></div>
+
+</section>
+<!-- GLOSSARY -->
+<section class="page" id="page-glossary">
+<div class="page-title-row"><div><div class="eyebrow muted">KNOWLEDGE INDEX / CONCEPT EXPLORER</div><h1>AI 概念知识库</h1><p>独立知识库：搜索概念，查看完整原理、公式、发展脉络与关联技术。</p></div><span class="status-pill"><i></i> 概念知识库</span></div>
+<div class="glossary-search panel"><span>⌕</span><input id="glossarySearch" placeholder="搜索概念，例如 Attention、Embedding、Harness…"/><kbd>ENTER</kbd></div>
+<div class="glossary-categories"><button class="active" data-category="all">全部概念</button><button data-category="model">模型基础</button><button data-category="rag">RAG 与检索</button><button data-category="agent">Agent 工程</button><button data-category="advanced">进阶主题</button></div>
+<div class="glossary-layout"><div class="glossary-grid" id="glossaryGrid"></div><section aria-live="polite" class="glossary-detail-panel" id="glossaryDetail"><div class="glossary-detail-empty"><div class="glossary-detail-icon">Aa</div><b>选择一个技术概念</b><p>从左侧搜索或选择概念，查看完整定义、工作原理、常见误区与相关技术。</p></div></section></div>
+<div class="glossary-footer"><span>AI LAB CONCEPT LIBRARY</span><span>点击概念卡片查看完整说明 · 从实验术语也可直接跳转</span></div>
+</section>
+</div>
+<footer class="app-footer"><span>AI LAB · DEMO-FIRST</span><span>本地教学模拟 · 不代表真实模型内部读数</span></footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+engines/
+logs/
+.env
+.env.local
+.portal.pid
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.workbuddy/

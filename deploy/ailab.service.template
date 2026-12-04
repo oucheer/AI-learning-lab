@@ -1,0 +1,48 @@
+[Unit]
+Description=AI Learning Lab static portal
+Documentation=file://@APP_DIR@/deploy/README.md
+After=network-online.target
+Wants=network-online.target
+
+# 0 means "never stop retrying", so a broken config keeps retrying visibly in the
+# journal instead of silently staying dead after five attempts.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@RUN_USER@
+Group=@RUN_GROUP@
+WorkingDirectory=@APP_DIR@
+
+# --strict-port keeps the port fixed: a proxy upstream must never silently move.
+ExecStart=@PYTHON@ @APP_DIR@/serve.py --host @BIND_HOST@ --port @PORT@ --strict-port --no-browser
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# "一直运行着" comes from these two lines: restart on crash and on reboot.
+Restart=always
+RestartSec=3
+
+# Graceful shutdown so keep-alive connections drain instead of being cut.
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ailab
+
+# Hardening: the service only needs to read its own tree and write logs/.
+# NoNewPrivileges must stay false in direct mode, otherwise older systemd
+# versions drop AmbientCapabilities and the service cannot bind to port 80.
+NoNewPrivileges=@NONEWPRIV@
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+ReadWritePaths=@APP_DIR@/logs
+@EXTRA_SERVICE_DIRECTIVES@
+
+[Install]
+WantedBy=multi-user.target

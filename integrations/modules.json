@@ -1,0 +1,114 @@
+{
+  "portal": {
+    "name": "AI Learning Lab Portal",
+    "version": "2.4.9",
+    "url": "http://127.0.0.1:8765-8790 (selected automatically; see logs/portal.url)",
+    "type": "static",
+    "statusApi": "/api/status",
+    "description": "小白友好中文课程、统一案例、生活类比、逐步教学模拟与概念解释；默认不运行真实模型"
+  },
+  "engines": [
+    {
+      "id": "transformer",
+      "name": "Transformer 内部教学实验",
+      "repository": "https://github.com/poloclub/transformer-explainer.git",
+      "license": "MIT",
+      "runtime": "浏览器本地 JavaScript 教学计算；无需 Node.js / API / 网络",
+      "port": null,
+      "start": "不属于默认启动流程",
+      "role": "AI Learning Lab 原有内置 Transformer 教学 UI：阶段流程、固定教学权重矩阵运算、Attention 权重、Q/K/V、Transformer Block、Temperature、Top-K 和逐 Token 生成。此界面完整保留，不由 GitHub 项目替换。",
+      "required": true,
+      "distribution": "built-in-native-teaching-lab",
+      "path": "#transformer",
+      "source_directory": "vendor/transformer-explainer/"
+    },
+    {
+      "id": "transformer-model",
+      "name": "Transformer Explainer · Model 界面",
+      "repository": "https://github.com/poloclub/transformer-explainer",
+      "license": "MIT",
+      "runtime": "本地静态 HTML / JS / CSS / WASM；无需 Node.js 日常运行",
+      "port": null,
+      "start": "由 AI Learning Lab 内置静态服务器提供",
+      "role": "附加的独立 Model 交互界面，点击导航后全屏打开 /transformer-explainer/；不再嵌入 iframe，避免原版 1300px 画布被主站侧栏挤压裁切。与内置 Transformer 教学 UI 并列，不覆盖原有页面。当前本地预计算示例模式，不包含 GPT-2 权重或自由文本在线推理。",
+      "required": false,
+      "distribution": "compiled-upstream-static-bundle",
+      "path": "/transformer-explainer/",
+      "portal_page": "/transformer-explainer/",
+      "source_directory": "vendor/transformer-explainer/"
+    },
+    {
+      "id": "rag",
+      "name": "RAG-Play",
+      "repository": "https://github.com/Kain-90/RAG-Play.git",
+      "license": "MIT",
+      "runtime": "Node.js LTS >=22.12 (24 LTS recommended) / npm",
+      "port": 3000,
+      "start": "不属于默认启动流程",
+      "role": "可选开源延伸阅读；默认教学不启动、不下载模型",
+      "required": false,
+      "distribution": "reference-only"
+    },
+    {
+      "id": "agent-loop",
+      "name": "Agent Loop Visualizer",
+      "repository": "https://github.com/Agentic-System-Lab/agent-loop-visualizer.git",
+      "license": "Apache-2.0",
+      "runtime": "Python >=3.11 / uv / PyTorch / Streamlit",
+      "port": 8501,
+      "start": "不属于默认启动流程",
+      "role": "可选开源延伸阅读；默认教学不启动、不下载模型",
+      "required": false,
+      "heavy": true,
+      "distribution": "reference-only"
+    },
+    {
+      "id": "inference",
+      "name": "LLM Inference Explained",
+      "repository": "https://github.com/BrendanJamesLynskey/llm-inference-explained.git",
+      "license": "MIT",
+      "runtime": "Node.js LTS >=22.12 (24 LTS recommended) / pnpm >=9",
+      "port": 4173,
+      "start": "不属于默认启动流程",
+      "role": "可选开源延伸阅读；默认教学不启动、不下载模型",
+      "required": false,
+      "distribution": "reference-only"
+    },
+    {
+      "id": "token-trails",
+      "name": "Token Trails",
+      "repository": "https://github.com/meyowu/llm-visualizer-token-trails.git",
+      "license": "MIT (code) + CC BY-NC 4.0 (content)",
+      "runtime": "Node.js >=20 / npm",
+      "port": 5174,
+      "role": "可选开源延伸阅读；默认教学不启动、不下载模型",
+      "required": false,
+      "distribution": "reference-only",
+      "note": "代码为 MIT，但课程解释文字、翻译、插图与 Logo 为 CC BY-NC 4.0；本项目不默认打包其内容，避免将非商业授权内容混入可再分发版本。",
+      "start": "不属于默认启动流程"
+    }
+  ],
+  "referenceOnly": [
+    {
+      "id": "waku-agent",
+      "name": "Waku Agent",
+      "repository": "https://github.com/ShenSeanChen/waku-agent",
+      "license": "仓库根目录 MIT（hosted/ 另有 Elastic License 2.0；品牌资产另行排除）",
+      "role": "Harness 架构代码导读，不作为 UI 实验引擎"
+    },
+    {
+      "id": "rag-explainer",
+      "name": "The RAG Explainer",
+      "repository": "https://github.com/rudra2027/The-RAG-Explainer",
+      "license": "未核实到明确 LICENSE，禁止直接复制代码",
+      "role": "RAG 高级功能规格参考：Hybrid、RRF、Rerank、HyDE、评估"
+    },
+    {
+      "id": "local-simulations",
+      "name": "AI Learning Lab 内置教学模拟",
+      "license": "项目自有代码",
+      "role": "默认课程运行方式：固定、可重复、明确标注的示意数据和教学算法；不运行真实模型"
+    }
+  ],
+  "version": "2.4.9"
+}
